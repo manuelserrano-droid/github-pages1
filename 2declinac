@@ -1,1 +1,1633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursus Honorum: La 2ª Declinación Latina (4º ESO)</title>
+    <!-- Carga de Tailwind CSS para diseño responsivo y utilidades -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes clásicas y modernas para máxima legibilidad y ambientación romana -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables de diseño temático romano */
+        :root {
+            --imperial-red: #8b1e1e;
+            --imperial-red-dark: #631313;
+            --roman-gold: #c59b27;
+            --roman-gold-light: #f3e5ab;
+            --marble-bg: #f6f3eb;
+            --parchment-card: #fffdf9;
+        }
 
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--marble-bg);
+            /* Textura sutil de mármol y patrón geométrico clásico */
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(197, 155, 39, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(139, 30, 30, 0.07) 0%, transparent 45%),
+                linear-gradient(to right, rgba(0,0,0,0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,0,0,0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        .font-roman {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Estilo de tarjeta de mármol con relieve clásico */
+        .marble-card {
+            background: var(--parchment-card);
+            border: 1px solid #e2d9c8;
+            box-shadow: 0 10px 25px -5px rgba(45, 35, 20, 0.08), 0 4px 10px -2px rgba(45, 35, 20, 0.04);
+        }
+
+        /* Botones principales estilo sello imperial */
+        .btn-imperial {
+            background: linear-gradient(180deg, #9e2424 0%, #7a1818 100%);
+            border: 1px solid #590f0f;
+            box-shadow: 0 4px 0 #4a0c0c, 0 6px 12px rgba(139, 30, 30, 0.25);
+            transition: all 0.15s ease;
+        }
+
+        .btn-imperial:hover:not(:disabled) {
+            background: linear-gradient(180deg, #b02a2a 0%, #8a1c1c 100%);
+            transform: translateY(-1px);
+        }
+
+        .btn-imperial:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #4a0c0c;
+        }
+
+        /* Botones de opción tipo tablilla de piedra */
+        .option-tablet {
+            background: #ffffff;
+            border: 2px solid #dfd6c5;
+            box-shadow: 0 3px 0 #d1c6b2;
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .option-tablet:hover:not(:disabled) {
+            border-color: var(--roman-gold);
+            background-color: #fffcf2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #c59b27;
+        }
+
+        .option-tablet:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #c59b27;
+        }
+
+        .option-tablet.selected-tag {
+            background-color: #fef3c7;
+            border-color: #b45309;
+            box-shadow: 0 3px 0 #b45309;
+            color: #78350f;
+            font-weight: 700;
+        }
+
+        .option-tablet.correct {
+            background-color: #ecfdf5 !important;
+            border-color: #15803d !important;
+            box-shadow: 0 3px 0 #15803d !important;
+            color: #14532d !important;
+        }
+
+        .option-tablet.incorrect {
+            background-color: #fef2f2 !important;
+            border-color: #b91c1c !important;
+            box-shadow: 0 3px 0 #b91c1c !important;
+            color: #7f1d1d !important;
+        }
+
+        /* Animaciones de retroalimentación */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        .animate-fade-up {
+            animation: fadeSlideUp 0.35s ease-out forwards;
+        }
+
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes pulseUrgent {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .animate-urgent {
+            animation: pulseUrgent 0.6s infinite ease-in-out;
+        }
+
+        /* Barra de progreso con brillo dorado */
+        .progress-fill {
+            background: linear-gradient(90deg, #8b1e1e 0%, #c59b27 100%);
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-200 selection:text-amber-950">
+
+    <!-- BARRA SUPERIOR (HUD DEL JUGADOR) -->
+    <header class="w-full bg-[#1e1b18] text-amber-50 border-b-2 border-[#c59b27] sticky top-0 z-30 shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <!-- Título / Emblema -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-[#8b1e1e] border border-[#c59b27] flex items-center justify-center shadow-inner">
+                    <!-- Icono SVG Águila/Columna Romana -->
+                    <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-8h6v8M9 9h.01M15 9h.01"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-roman text-sm sm:text-base font-bold tracking-wider text-amber-300 leading-tight">CURSUS HONORUM</h1>
+                    <p class="text-[11px] text-stone-300 hidden sm:block">Latín 4º ESO · La 2ª Declinación</p>
+                </div>
+            </div>
+
+            <!-- Contadores en tiempo real -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Rango Actual -->
+                <div class="hidden md:flex items-center gap-1.5 bg-stone-800/90 border border-stone-700 px-3 py-1.5 rounded-lg">
+                    <span class="text-xs text-stone-400">Rango:</span>
+                    <span id="hud-rank" class="font-roman text-xs font-bold text-amber-400">TIRO</span>
+                </div>
+
+                <!-- Racha (Streak) -->
+                <div id="hud-streak-box" class="flex items-center gap-1 bg-stone-800/90 border border-stone-700 px-2.5 py-1.5 rounded-lg transition-transform">
+                    <span class="text-sm" aria-hidden="true">🔥</span>
+                    <span id="hud-streak" class="text-xs sm:text-sm font-bold text-amber-300">0</span>
+                </div>
+
+                <!-- Puntuación -->
+                <div class="flex items-center gap-1.5 bg-[#8b1e1e]/40 border border-[#c59b27]/60 px-3 py-1.5 rounded-lg">
+                    <span class="text-xs text-amber-200 font-medium">Denarios:</span>
+                    <span id="hud-score" class="text-sm sm:text-base font-extrabold text-amber-300 tabular-nums">0</span>
+                </div>
+
+                <!-- Botón Compendio Gramatical -->
+                <button id="btn-open-grammar" title="Consultar tabla de la 2ª declinación" class="p-2 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-600 text-amber-200 transition flex items-center gap-1 text-xs font-semibold">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                    <span class="hidden sm:inline">Tablilla</span>
+                </button>
+
+                <!-- Botón Sonido -->
+                <button id="btn-toggle-sound" title="Activar o silenciar sonido" class="p-2 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-600 text-amber-200 transition" aria-label="Alternar sonido">
+                    <svg id="icon-sound-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                    </svg>
+                    <svg id="icon-sound-off" class="w-4 h-4 hidden text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="flex-grow flex items-center justify-center px-4 py-6 sm:py-10">
+        <div class="w-full max-w-3xl">
+
+            <!-- ========================================== -->
+            <!-- PANTALLA 1: INICIO Y PRESENTACIÓN          -->
+            <!-- ========================================== -->
+            <section id="start-screen" class="marble-card rounded-2xl p-6 sm:p-10 text-center animate-fade-up">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-wider mb-4">
+                    <span>SPQR · Nivel 4º de ESO</span>
+                </div>
+
+                <!-- Emblema Laurel SVG -->
+                <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-amber-100 to-amber-200 border-2 border-[#c59b27] flex items-center justify-center shadow-md">
+                    <svg class="w-11 h-11 text-[#8b1e1e]" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L14.8 8.2L21.5 9.1L16.6 13.8L17.8 20.5L12 17.3L6.2 20.5L7.4 13.8L2.5 9.1L9.2 8.2L12 2Z"/>
+                    </svg>
+                </div>
+
+                <h2 class="font-roman text-2xl sm:text-4xl font-extrabold text-stone-900 mb-3">
+                    Las XII Pruebas de la Segunda Declinación
+                </h2>
+                <p class="text-stone-600 text-sm sm:text-base max-w-xl mx-auto mb-6 leading-relaxed">
+                    Demuestra tu dominio de los temas en <strong>-o</strong> (masculinos en <em>-us, -er, -ir</em> y neutros en <em>-um</em>). Supera <strong>12 desafíos variados</strong> para ascender desde simple recluta (<em>Tiro</em>) hasta <em>Imperator</em>.
+                </p>
+
+                <!-- Resumen de los 4 tipos de pruebas -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left max-w-2xl mx-auto mb-8">
+                    <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 flex items-start gap-3">
+                        <span class="text-xl">🏛️</span>
+                        <div>
+                            <h3 class="font-bold text-stone-800 text-sm">1. Teoría y Excepciones</h3>
+                            <p class="text-xs text-stone-500">Vocativos en <em>-i</em>, temas en <em>-er</em> y género de sustantivos.</p>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 flex items-start gap-3">
+                        <span class="text-xl">✍️</span>
+                        <div>
+                            <h3 class="font-bold text-stone-800 text-sm">2. El Escriba Imperial</h3>
+                            <p class="text-xs text-stone-500">Declina con exactitud la forma latina solicitada.</p>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 flex items-start gap-3">
+                        <span class="text-xl">🔍</span>
+                        <div>
+                            <h3 class="font-bold text-stone-800 text-sm">3. Análisis en Contexto</h3>
+                            <p class="text-xs text-stone-500">Identifica caso y número dentro de una oración.</p>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200 flex items-start gap-3">
+                        <span class="text-xl">⚖️</span>
+                        <div>
+                            <h3 class="font-bold text-stone-800 text-sm">4. Sintaxis en el Foro</h3>
+                            <p class="text-xs text-stone-500">Elige la desinencia correcta según la función sintáctica.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button id="btn-start-game" class="btn-imperial w-full sm:w-auto px-8 py-3.5 rounded-xl text-white font-roman font-bold text-base tracking-wide cursor-pointer">
+                        Comenzar Desafío
+                    </button>
+                    <button id="btn-start-grammar" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-amber-100/80 hover:bg-amber-200/80 border border-amber-300 text-amber-950 font-semibold text-sm transition cursor-pointer">
+                        📖 Repasar Paradigmas
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- PANTALLA 2: ÁREA DE JUEGO Y CUESTIONARIO   -->
+            <!-- ========================================== -->
+            <section id="game-screen" class="hidden">
+                <!-- Barra de progreso superior -->
+                <div class="mb-4">
+                    <div class="flex justify-between items-center text-xs font-bold text-stone-600 mb-1.5">
+                        <span id="question-counter">Prueba 1 de 12</span>
+                        <span id="question-category-label" class="text-[#8b1e1e] uppercase tracking-wider">Categoría</span>
+                    </div>
+                    <div class="w-full h-3 bg-stone-300/80 rounded-full overflow-hidden border border-stone-300 p-0.5">
+                        <div id="progress-bar" class="progress-fill h-full rounded-full" style="width: 8.33%;"></div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta principal de la pregunta -->
+                <div id="question-card" class="marble-card rounded-2xl p-5 sm:p-8 transition-all">
+                    <!-- Etiqueta de tipo de pregunta y temporizador de 30s -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span id="question-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-stone-100 text-stone-700 border border-stone-300">
+                            Tipo de pregunta
+                        </span>
+
+                        <div class="flex items-center gap-2.5">
+                            <span class="hidden sm:inline text-xs text-stone-400 font-medium">+100 denarios</span>
+                            <!-- Indicador de cuenta atrás -->
+                            <div id="timer-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold bg-amber-100 text-amber-900 border border-amber-300 transition-colors">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span id="timer-seconds" class="tabular-nums">30s</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Barra visual de tiempo restante -->
+                    <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden mb-5">
+                        <div id="timer-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 100%;"></div>
+                    </div>
+
+                    <!-- Enunciado de la pregunta -->
+                    <h2 id="question-prompt" class="text-lg sm:text-xl font-bold text-stone-900 mb-3 leading-snug">
+                        Aquí aparecerá el enunciado de la pregunta.
+                    </h2>
+
+                    <!-- Caja de contexto latino (si la pregunta incluye frase o lema) -->
+                    <div id="question-context-box" class="hidden mb-6 p-4 rounded-xl bg-amber-50/90 border-l-4 border-[#c59b27] text-stone-800">
+                        <p id="question-latin-context" class="text-base sm:text-lg font-serif italic font-semibold text-stone-900"></p>
+                        <p id="question-sub-context" class="text-xs sm:text-sm text-stone-600 mt-1"></p>
+                    </div>
+
+                    <!-- CONTENEDOR DINÁMICO DE INTERACCIÓN SEGÚN TIPO -->
+                    <div id="interaction-container" class="mt-4">
+                        <!-- Se rellena dinámicamente por JS -->
+                    </div>
+
+                    <!-- ÁREA DE RETROALIMENTACIÓN INMEDIATA -->
+                    <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-xl border-2 animate-fade-up">
+                        <div class="flex items-start gap-3">
+                            <div id="feedback-icon" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 font-bold text-lg">
+                                ✓
+                            </div>
+                            <div class="flex-grow">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h3 id="feedback-title" class="font-bold text-base sm:text-lg">¡Excelente!</h3>
+                                    <span id="feedback-points" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full"></span>
+                                </div>
+                                <p id="feedback-explanation" class="text-sm mt-1.5 leading-relaxed"></p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 flex justify-end">
+                            <button id="btn-next-question" class="btn-imperial w-full sm:w-auto px-6 py-2.5 rounded-xl text-white font-bold text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+                                <span>Siguiente Prueba</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- PANTALLA 3: RESULTADOS FINALES Y RANGO     -->
+            <!-- ========================================== -->
+            <section id="end-screen" class="hidden marble-card rounded-2xl p-6 sm:p-10 text-center animate-fade-up">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-wider mb-3">
+                    Cursus Honorum Completado
+                </span>
+
+                <!-- Corona de laurel final -->
+                <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-b from-amber-200 to-amber-400 border-4 border-[#8b1e1e] flex items-center justify-center shadow-lg">
+                    <span id="final-rank-emoji" class="text-4xl">🏛️</span>
+                </div>
+
+                <p class="text-xs font-bold uppercase tracking-widest text-stone-500">Rango Alcanzado</p>
+                <h2 id="final-rank-title" class="font-roman text-3xl sm:text-4xl font-extrabold text-[#8b1e1e] mb-2">
+                    SENATOR
+                </h2>
+                <p id="final-rank-desc" class="text-stone-600 text-sm sm:text-base max-w-lg mx-auto mb-6">
+                    Mensaje de valoración según el desempeño del alumno.
+                </p>
+
+                <!-- Estadísticas principales -->
+                <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto mb-8">
+                    <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+                        <p class="text-xs text-stone-500 font-medium">Denarios</p>
+                        <p id="final-score" class="text-xl sm:text-2xl font-extrabold text-stone-900 mt-0.5">0</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+                        <p class="text-xs text-stone-500 font-medium">Aciertos</p>
+                        <p id="final-accuracy" class="text-xl sm:text-2xl font-extrabold text-emerald-700 mt-0.5">0%</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+                        <p class="text-xs text-stone-500 font-medium">Mejor Racha</p>
+                        <p id="final-streak" class="text-xl sm:text-2xl font-extrabold text-amber-600 mt-0.5">0</p>
+                    </div>
+                </div>
+
+                <!-- Desglose por competencias -->
+                <div class="max-w-lg mx-auto text-left bg-stone-50/90 p-4 sm:p-5 rounded-xl border border-stone-200 mb-8">
+                    <h3 class="font-bold text-xs uppercase tracking-wider text-stone-500 mb-3">Desglose por Competencia Gramatical</h3>
+                    <div id="category-breakdown" class="space-y-3">
+                        <!-- Barras generadas por JS -->
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button id="btn-restart-game" class="btn-imperial w-full sm:w-auto px-8 py-3.5 rounded-xl text-white font-roman font-bold text-base tracking-wide cursor-pointer">
+                        Nueva Partida (Nuevas Preguntas)
+                    </button>
+                    <button id="btn-end-grammar" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold text-sm transition cursor-pointer">
+                        Revisar Tablilla Gramatical
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="text-center py-4 px-4 text-xs text-stone-500">
+        <p>Recurso interactivo de Latín · 4º ESO · <em>Repetitio est mater studiorum</em></p>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- MODAL: COMPENDIO DE LA 2ª DECLINACIÓN      -->
+    <!-- ========================================== -->
+    <div id="grammar-modal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="marble-card w-full max-w-2xl rounded-2xl max-h-[90vh] flex flex-col overflow-hidden animate-fade-up">
+            <!-- Cabecera Modal -->
+            <div class="bg-[#1e1b18] text-amber-50 px-5 py-4 flex items-center justify-between border-b-2 border-[#c59b27]">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">📜</span>
+                    <h3 class="font-roman font-bold text-base sm:text-lg text-amber-300">Tablilla de la 2ª Declinación (Temas en -o)</h3>
+                </div>
+                <button id="btn-close-grammar" class="text-stone-300 hover:text-white p-1.5 rounded-lg hover:bg-stone-800 transition" aria-label="Cerrar tablilla">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Contenido Tabla Gramatical -->
+            <div class="p-5 overflow-y-auto space-y-5 text-sm">
+                <!-- Aviso de penalización si está en partida -->
+                <div id="grammar-penalty-notice" class="hidden p-3 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 text-xs font-medium">
+                    ⚠️ <strong>Nota del Senado:</strong> Consultar la tablilla durante una prueba activa descuenta <strong>25 denarios</strong> de tu puntuación (máximo una vez por pregunta).
+                </div>
+
+                <!-- Tabla de paradigmas -->
+                <div class="overflow-x-auto rounded-xl border border-stone-300">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-stone-200 text-stone-800 font-bold border-b border-stone-300">
+                                <th class="py-2.5 px-3">Caso</th>
+                                <th class="py-2.5 px-3">Masc. (-us)<br><span class="font-normal italic text-xs">dominus, -i</span></th>
+                                <th class="py-2.5 px-3">Masc. (-er)<br><span class="font-normal italic text-xs">puer / ager</span></th>
+                                <th class="py-2.5 px-3">Neutro (-um)<br><span class="font-normal italic text-xs">templum, -i</span></th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-200 bg-white">
+                            <tr>
+                                <td class="py-2 px-3 font-bold text-[#8b1e1e]">Nom. Sg.</td>
+                                <td class="py-2 px-3">domin<strong>-us</strong></td>
+                                <td class="py-2 px-3">puer / ager</td>
+                                <td class="py-2 px-3 bg-amber-50/60">templ<strong>-um</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3 font-bold text-[#8b1e1e]">Voc. Sg.</td>
+                                <td class="py-2 px-3 font-semibold text-amber-800">domin<strong>-e</strong></td>
+                                <td class="py-2 px-3">puer / ager</td>
+                                <td class="py-2 px-3 bg-amber-50/60">templ<strong>-um</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3 font-bold text-[#8b1e1e]">Ac. Sg.</td>
+                                <td class="py-2 px-3">domin<strong>-um</strong></td>
+                                <td class="py-2 px-3">puer<strong>-um</strong> / agr<strong>-um</strong></td>
+                                <td class="py-2 px-3 bg-amber-50/60">templ<strong>-um</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3 font-bold text-[#8b1e1e]">Gen. Sg.</td>
+                                <td class="py-2 px-3">domin<strong>-i</strong></td>
+                                <td class="py-2 px-3">puer<strong>-i</strong> / agr<strong>-i</strong></td>
+                                <td class="py-2 px-3">templ<strong>-i</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3 font-bold text-[#8b1e1e]">Dat. Sg.</td>
+                                <td class="py-2 px-3">domin<strong>-o</strong></td>
+                                <td class="py-2 px-3">puer<strong>-o</strong> / agr<strong>-o</strong></td>
+                                <td class="py-2 px-3">templ<strong>-o</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3 font-bold text-[#8b1e1e]">Abl. Sg.</td>
+                                <td class="py-2 px-3">domin<strong>-o</strong></td>
+                                <td class="py-2 px-3">puer<strong>-o</strong> / agr<strong>-o</strong></td>
+                                <td class="py-2 px-3">templ<strong>-o</strong></td>
+                            </tr>
+                            <tr class="border-t-2 border-stone-300">
+                                <td class="py-2 px-3 font-bold text-stone-800">Nom. Pl.</td>
+                                <td class="py-2 px-3">domin<strong>-i</strong></td>
+                                <td class="py-2 px-3">puer<strong>-i</strong> / agr<strong>-i</strong></td>
+                                <td class="py-2 px-3 bg-amber-50/60 font-semibold">templ<strong>-a</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3 font-bold text-stone-800">Voc. Pl.</td>
+                                <td class="py-2 px-3">domin<strong>-i</strong></td>
+                                <td class="py-2 px-3">puer<strong>-i</strong> / agr<strong>-i</strong></td>
+                                <td class="py-2 px-3 bg-amber-50/60 font-semibold">templ<strong>-a</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3 font-bold text-stone-800">Ac. Pl.</td>
+                                <td class="py-2 px-3">domin<strong>-os</strong></td>
+                                <td class="py-2 px-3">puer<strong>-os</strong> / agr<strong>-os</strong></td>
+                                <td class="py-2 px-3 bg-amber-50/60 font-semibold">templ<strong>-a</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3 font-bold text-stone-800">Gen. Pl.</td>
+                                <td class="py-2 px-3">domin<strong>-orum</strong></td>
+                                <td class="py-2 px-3">puer<strong>-orum</strong> / agr<strong>-orum</strong></td>
+                                <td class="py-2 px-3">templ<strong>-orum</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3 font-bold text-stone-800">Dat. Pl.</td>
+                                <td class="py-2 px-3">domin<strong>-is</strong></td>
+                                <td class="py-2 px-3">puer<strong>-is</strong> / agr<strong>-is</strong></td>
+                                <td class="py-2 px-3">templ<strong>-is</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3 font-bold text-stone-800">Abl. Pl.</td>
+                                <td class="py-2 px-3">domin<strong>-is</strong></td>
+                                <td class="py-2 px-3">puer<strong>-is</strong> / agr<strong>-is</strong></td>
+                                <td class="py-2 px-3">templ<strong>-is</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Reglas clave de 4º ESO -->
+                <div class="bg-stone-100 p-4 rounded-xl border border-stone-200 space-y-2 text-xs sm:text-sm text-stone-700">
+                    <p class="font-bold text-stone-900">🔑 Reglas esenciales de 4º ESO:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Vocativo singular en -e:</strong> Solo los temas en <em>-us</em> tienen vocativo distinto al nominativo (<em>dominus → domine</em>). Los nombres propios en <em>-ius</em> y <em>filius</em> hacen el vocativo en <strong>-i</strong> (<em>fili, Vergili</em>).</li>
+                        <li><strong>Temas en -er:</strong> Algunos conservan la <em>-e-</em> en toda la flexión (<em>puer, pueri</em>) y otros la pierden fuera del nom./voc. sg. (<em>ager, agri</em>). ¡Fíjate siempre en el genitivo del enunciado!</li>
+                        <li><strong>Ley de los neutros:</strong> Nominativo, vocativo y acusativo son siempre iguales: en singular acaban en <strong>-um</strong> y en plural siempre en <strong>-a</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Pie Modal -->
+            <div class="px-5 py-3 bg-stone-100 border-t border-stone-200 flex justify-end">
+                <button id="btn-footer-close-grammar" class="px-5 py-2 rounded-xl bg-stone-800 hover:bg-stone-900 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                    Entendido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- LÓGICA DEL VIDEOJUEGO EDUCATIVO            -->
+    <!-- ========================================== -->
+    <script>
+        /**
+         * SINTETIZADOR DE AUDIO (Web Audio API)
+         * Genera efectos de sonido sin depender de archivos externos.
+         */
+        class SoundFX {
+            constructor() {
+                this.enabled = true;
+                this.ctx = null;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) this.ctx = new AudioContext();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playClick() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(520, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(300, this.ctx.currentTime + 0.06);
+                gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.06);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.06);
+            }
+
+            playCorrect() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                // Acorde triunfal ascendente (Do5 - Mi5 - Sol5 - Do6)
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = idx === notes.length - 1 ? 'triangle' : 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    gain.gain.setValueAtTime(0.2, now + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.42);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.42);
+                });
+            }
+
+            playWrong() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                // Dos tonos graves descendentes de error/fracaso
+                const tones = [
+                    { freq: 185, endFreq: 165, start: 0, duration: 0.22 },
+                    { freq: 145, endFreq: 110, start: 0.2, duration: 0.36 }
+                ];
+                tones.forEach(t => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(t.freq, now + t.start);
+                    osc.frequency.linearRampToValueAtTime(t.endFreq, now + t.start + t.duration);
+                    gain.gain.setValueAtTime(0.18, now + t.start);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + t.start + t.duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + t.start);
+                    osc.stop(now + t.start + t.duration);
+                });
+            }
+
+            playTick() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, now);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.05);
+            }
+        }
+
+        const sfx = new SoundFX();
+
+        // Desbloquear el contexto de audio del navegador en la primera interacción
+        ['pointerdown', 'keydown'].forEach(evt => {
+            document.addEventListener(evt, () => sfx.init(), { once: true });
+        });
+
+        /**
+         * BANCO DE PREGUNTAS CURRICULARES (4º ESO - SEGUNDA DECLINACIÓN)
+         * Dividido en 4 categorías pedagógicas con 4 preguntas cada una (16 en total).
+         * En cada partida se seleccionan aleatoriamente 3 de cada categoría (12 pruebas).
+         */
+        const QUESTION_BANK = [
+            // ==========================================================
+            // CATEGORÍA 1: TEORÍA Y EXCEPCIONES (type: 'choice')
+            // ==========================================================
+            {
+                id: 'th_1',
+                category: 'Teoría y Excepciones',
+                type: 'choice',
+                badge: '🏛️ Selección Múltiple',
+                prompt: '¿Cuál es el vocativo singular correcto del sustantivo «filius, -ii» (hijo)?',
+                latinContext: '«Tu quoque, _____ mi!» (¡Tú también, hijo mío!)',
+                subContext: 'Recuerda la regla especial de los sustantivos terminados en -ius.',
+                options: ['fili', 'filie', 'filius', 'filium'],
+                correctIndex: 0,
+                explanation: 'Los sustantivos y nombres propios terminados en -ius (como filius, Vergilius o Iulius) forman su vocativo singular en -i (fili, Vergili), en lugar de -e.'
+            },
+            {
+                id: 'th_2',
+                category: 'Teoría y Excepciones',
+                type: 'choice',
+                badge: '🏛️ Selección Múltiple',
+                prompt: 'Observa los enunciados «puer, pueri» y «ager, agri». ¿Qué diferencia morfológica existe entre ambos al declinarlos?',
+                latinContext: 'puer, pueri (m. niño)  vs.  ager, agri (m. campo)',
+                subContext: 'Fíjate en la raíz del genitivo singular.',
+                options: [
+                    '«puer» conserva la -e- en toda su declinación y «ager» la pierde fuera del nom./voc. sg.',
+                    '«puer» es de la tercera declinación y «ager» es neutro de la segunda.',
+                    '«ager» conserva la -e- en plural y «puer» la pierde en todos los casos.',
+                    'Ambos pierden la -e- en el acusativo singular (purum / agrum).'
+                ],
+                correctIndex: 0,
+                explanation: 'El genitivo del enunciado indica la raíz pura: en puer, pueri la raíz es puer- (conserva la -e-); en ager, agri la raíz es agr- (pierde la -e- en el resto de casos).'
+            },
+            {
+                id: 'th_3',
+                category: 'Teoría y Excepciones',
+                type: 'choice',
+                badge: '🏛️ Selección Múltiple',
+                prompt: 'Según la regla general de los sustantivos neutros en latín, ¿qué tres casos tienen siempre la misma desinencia en la 2ª declinación?',
+                latinContext: 'Ejemplo modelo: templum, -i (n. templo)',
+                subContext: 'Aplica tanto al singular (-um) como al plural (-a).',
+                options: [
+                    'Nominativo, Vocativo y Acusativo',
+                    'Genitivo, Dativo y Ablativo',
+                    'Nominativo, Genitivo y Acusativo',
+                    'Vocativo, Dativo y Ablativo'
+                ],
+                correctIndex: 0,
+                explanation: 'En todos los neutros latinos, Nominativo, Vocativo y Acusativo son idénticos: en la 2ª declinación terminan en -um en singular (templum) y en -a en plural (templa).'
+            },
+            {
+                id: 'th_4',
+                category: 'Teoría y Excepciones',
+                type: 'choice',
+                badge: '🏛️ Selección Múltiple',
+                prompt: 'Aunque la mayoría de los sustantivos en -us de la 2ª declinación son masculinos, existe un grupo famoso de sustantivos femeninos. ¿Cuál de estos lo es?',
+                latinContext: '«Alta pinus in silva crescit.» (El alto pino crece en el bosque.)',
+                subContext: 'En latín, los nombres de árboles suelen ser femeninos.',
+                options: ['pinus, -i (pino)', 'dominus, -i (señor)', 'servus, -i (esclavo)', 'amicus, -i (amigo)'],
+                correctIndex: 0,
+                explanation: 'Los nombres de árboles (pinus, fagus, malus) y algunos nombres de países o islas (Aegyptus) son femeninos en -us de la 2ª declinación, por lo que conciertan con adjetivos femeninos (alta pinus).'
+            },
+
+            // ==========================================================
+            // CATEGORÍA 2: EL ESCRIBA IMPERIAL (type: 'input')
+            // ==========================================================
+            {
+                id: 'in_1',
+                category: 'El Escriba Imperial',
+                type: 'input',
+                badge: '✍️ Escribe la Forma',
+                prompt: 'Escribe el ACUSATIVO PLURAL del siguiente sustantivo:',
+                latinContext: 'dominus, -i (m. señor)',
+                subContext: 'Raíz: domin- + desinencia de acusativo plural masculino.',
+                placeholder: 'Escribe aquí la palabra latina...',
+                acceptedAnswers: ['dominos'],
+                displayAnswer: 'dominos',
+                explanation: 'La raíz es domin- y la desinencia de acusativo plural masculino de la 2ª declinación es -os → dominos.'
+            },
+            {
+                id: 'in_2',
+                category: 'El Escriba Imperial',
+                type: 'input',
+                badge: '✍️ Escribe la Forma',
+                prompt: 'Escribe el NOMINATIVO PLURAL del siguiente sustantivo neutro:',
+                latinContext: 'templum, -i (n. templo)',
+                subContext: '¡Cuidado! Es un sustantivo neutro en -um.',
+                placeholder: 'Escribe aquí la palabra latina...',
+                acceptedAnswers: ['templa'],
+                displayAnswer: 'templa',
+                explanation: 'Al ser neutro (templum, -i), su nominativo, vocativo y acusativo plural terminan en -a → templa.'
+            },
+            {
+                id: 'in_3',
+                category: 'El Escriba Imperial',
+                type: 'input',
+                badge: '✍️ Escribe la Forma',
+                prompt: 'Escribe el GENITIVO PLURAL del siguiente sustantivo:',
+                latinContext: 'magister, magistri (m. maestro)',
+                subContext: 'Observa bien la raíz del genitivo singular (magistr-).',
+                placeholder: 'Escribe aquí la palabra latina...',
+                acceptedAnswers: ['magistrorum'],
+                displayAnswer: 'magistrorum',
+                explanation: 'Magister pierde la -e- (raíz magistr-) y añade la desinencia característica de genitivo plural de la 2ª declinación (-orum) → magistrorum.'
+            },
+            {
+                id: 'in_4',
+                category: 'El Escriba Imperial',
+                type: 'input',
+                badge: '✍️ Escribe la Forma',
+                prompt: 'Escribe el VOCATIVO SINGULAR del siguiente sustantivo:',
+                latinContext: 'amicus, -i (m. amigo)',
+                subContext: 'El único caso de la 2ª declinación terminado en -e.',
+                placeholder: 'Escribe aquí la palabra latina...',
+                acceptedAnswers: ['amice'],
+                displayAnswer: 'amice',
+                explanation: 'Los sustantivos masculinos en -us tienen un vocativo singular propio en -e → amice (¡oh amigo!).'
+            },
+
+            // ==========================================================
+            // CATEGORÍA 3: ANÁLISIS EN CONTEXTO (type: 'morph_builder')
+            // ==========================================================
+            {
+                id: 'mo_1',
+                category: 'Análisis en Contexto',
+                type: 'morph_builder',
+                badge: '🔍 Constructor Morfológico',
+                prompt: 'Analiza morfológicamente la palabra destacada en esta oración:',
+                latinContext: '«Discipuli verba <span class="underline decoration-2 decoration-[#8b1e1e] text-[#8b1e1e] font-bold">magistrorum</span> audiunt.»',
+                subContext: 'Traducción: «Los alumnos escuchan las palabras de los maestros.» (magister, magistri)',
+                targetCase: 'Genitivo',
+                targetNumber: 'Plural',
+                explanation: 'La terminación -orum corresponde exclusivamente al Genitivo Plural de la 2ª declinación. Sintácticamente funciona como Complemento del Nombre («de los maestros»).'
+            },
+            {
+                id: 'mo_2',
+                category: 'Análisis en Contexto',
+                type: 'morph_builder',
+                badge: '🔍 Constructor Morfológico',
+                prompt: 'Fíjate en la función sintáctica para analizar la palabra destacada:',
+                latinContext: '«Romani antiqui <span class="underline decoration-2 decoration-[#8b1e1e] text-[#8b1e1e] font-bold">bella</span> multa gerebant.»',
+                subContext: 'Traducción: «Los antiguos romanos libraban muchas guerras.» (bellum, -i, n.)',
+                targetCase: 'Acusativo',
+                targetNumber: 'Plural',
+                explanation: 'Bella (de bellum, -i, neutro) puede ser nom., voc. o ac. plural, pero aquí el sujeto es «Romani» y «bella multa» recibe la acción del verbo (CD), por lo que es Acusativo Plural.'
+            },
+            {
+                id: 'mo_3',
+                category: 'Análisis en Contexto',
+                type: 'morph_builder',
+                badge: '🔍 Constructor Morfológico',
+                prompt: 'Selecciona el caso y el número de la palabra destacada:',
+                latinContext: '«Servus epistulam <span class="underline decoration-2 decoration-[#8b1e1e] text-[#8b1e1e] font-bold">domino</span> dat.»',
+                subContext: 'Traducción: «El esclavo entrega la carta al señor.» (dominus, -i, m.)',
+                targetCase: 'Dativo',
+                targetNumber: 'Singular',
+                explanation: 'Sin preposición de ablativo y expresando el destinatario («al señor», Complemento Indirecto), la terminación -o corresponde al Dativo Singular.'
+            },
+            {
+                id: 'mo_4',
+                category: 'Análisis en Contexto',
+                type: 'morph_builder',
+                badge: '🔍 Constructor Morfológico',
+                prompt: 'Analiza la forma destacada tras la preposición «in» (lugar en donde):',
+                latinContext: '«Agricolae in <span class="underline decoration-2 decoration-[#8b1e1e] text-[#8b1e1e] font-bold">agris</span> strenue laborant.»',
+                subContext: 'Traducción: «Los agricultores trabajan con ahínco en los campos.» (ager, agri, m.)',
+                targetCase: 'Ablativo',
+                targetNumber: 'Plural',
+                explanation: 'La preposición «in» indicando ubicación estática («en los campos», CC de Lugar) rige caso Ablativo. Con la desinencia -is, es Ablativo Plural.'
+            },
+
+            // ==========================================================
+            // CATEGORÍA 4: SINTAXIS EN EL FORO (type: 'sentence_fill')
+            // ==========================================================
+            {
+                id: 'sy_1',
+                category: 'Sintaxis en el Foro',
+                type: 'sentence_fill',
+                badge: '⚖️ Sintaxis Latina',
+                prompt: 'Elige la forma correcta para completar el SUJETO de la oración:',
+                latinContext: '«_______ in via cum amicis ludunt.»',
+                subContext: 'Traducción: «Los niños juegan en la calle con los amigos.» (puer, pueri, m.)',
+                options: ['Pueri', 'Pueros', 'Puerorum', 'Puero'],
+                correctIndex: 0,
+                explanation: 'El sujeto de la oración («Los niños», concordando con el verbo en plural ludunt) debe ir en Nominativo Plural: Pueri.'
+            },
+            {
+                id: 'sy_2',
+                category: 'Sintaxis en el Foro',
+                type: 'sentence_fill',
+                badge: '⚖️ Sintaxis Latina',
+                prompt: 'Completa la oración con el COMPLEMENTO DIRECTO en singular:',
+                latinContext: '«Poeta clarus _______ pulchrum puellae dat.»',
+                subContext: 'Traducción: «El famoso poeta da un hermoso regalo a la niña.» (donum, -i, n.)',
+                options: ['donum', 'dono', 'doni', 'dona'],
+                correctIndex: 0,
+                explanation: '«Un hermoso regalo» funciona como Complemento Directo en singular, por lo que requiere Acusativo Singular neutro: donum.'
+            },
+            {
+                id: 'sy_3',
+                category: 'Sintaxis en el Foro',
+                type: 'sentence_fill',
+                badge: '⚖️ Sintaxis Latina',
+                prompt: 'Elige la forma adecuada para el COMPLEMENTO CIRCUNSTANCIAL DE COMPAÑÍA:',
+                latinContext: '«Dux Romanus cum _______ fortibus pugnat.»',
+                subContext: 'Traducción: «El general romano lucha junto con los valientes varones.» (vir, viri, m.)',
+                options: ['viris', 'viros', 'virorum', 'viri'],
+                correctIndex: 0,
+                explanation: 'La preposición «cum» (con) rige caso Ablativo. Al tratarse de «los valientes varones» en plural, necesitamos el Ablativo Plural: viris.'
+            },
+            {
+                id: 'sy_4',
+                category: 'Sintaxis en el Foro',
+                type: 'sentence_fill',
+                badge: '⚖️ Sintaxis Latina',
+                prompt: 'Selecciona la forma correcta para el COMPLEMENTO DEL NOMBRE:',
+                latinContext: '«Incolae _______ deos antiquos colebant.»',
+                subContext: 'Traducción: «Los habitantes de la isla veneraban a los dioses antiguos.» (insula, -ae) — ¡Ojo! Ahora con «del pueblo» (populus, -i, m.): «Incolae _______ deos colebant.»',
+                options: ['populi', 'populo', 'populum', 'populos'],
+                correctIndex: 0,
+                explanation: 'El Complemento del Nombre en singular («del pueblo») se expresa en latín mediante el Genitivo Singular: populi.'
+            }
+        ];
+
+        /**
+         * RANGOS ROMANOS SEGÚN PUNTUACIÓN FINAL
+         */
+        const ROMAN_RANKS = [
+            { minScore: 1250, title: 'IMPERATOR', emoji: '👑', desc: '¡Gloria eterna a Roma! Has alcanzado la perfección absoluta en el dominio de la segunda declinación.' },
+            { minScore: 950,  title: 'SENATOR',   emoji: '🏛️', desc: 'Tu elocuencia y precisión gramatical te otorgan un escaño de honor en el Senado de Roma.' },
+            { minScore: 650,  title: 'CENTURIO',  emoji: '🛡️', desc: 'Mandas con firmeza sobre los casos y desinencias. Solo algún pequeño detalle se te resiste.' },
+            { minScore: 350,  title: 'MILES',     emoji: '⚔️', desc: 'Has superado el entrenamiento básico de la legión, aunque conviene repasar la tablilla de desinencias.' },
+            { minScore: 0,    title: 'TIRO',      emoji: '📜', desc: 'Todo gran senador empezó como recluta. Consulta la tablilla gramatical e inténtalo de nuevo.' }
+        ];
+
+        /**
+         * ESTADO GLOBAL DEL JUEGO
+         */
+        const QUESTION_TIME_LIMIT = 30;
+
+        let gameState = {
+            questions: [],
+            currentIndex: 0,
+            score: 0,
+            streak: 0,
+            maxStreak: 0,
+            correctCount: 0,
+            isAnswered: false,
+            usedHintInCurrent: false,
+            selectedCase: null,
+            selectedNumber: null,
+            categoryStats: {},
+            timeLeft: QUESTION_TIME_LIMIT,
+            timerInterval: null
+        };
+
+        // Referencias rápidas al DOM
+        const screens = {
+            start: document.getElementById('start-screen'),
+            game: document.getElementById('game-screen'),
+            end: document.getElementById('end-screen')
+        };
+
+        /**
+         * UTILIDADES GENERALES Y CONTROL DE INTERFAZ
+         */
+        function shuffleArray(array) {
+            const copy = [...array];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function buildSessionQuestions() {
+            const categories = [
+                'Teoría y Excepciones',
+                'El Escriba Imperial',
+                'Análisis en Contexto',
+                'Sintaxis en el Foro'
+            ];
+            let selected = [];
+            categories.forEach(cat => {
+                const catQuestions = QUESTION_BANK.filter(q => q.category === cat);
+                selected = selected.concat(shuffleArray(catQuestions).slice(0, 3));
+            });
+            return shuffleArray(selected);
+        }
+
+        function normalizeLatin(str) {
+            return str
+                .trim()
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[.,;:!?¿¡"'()]/g, '')
+                .replace(/\s+/g, '');
+        }
+
+        function showScreen(screenName) {
+            Object.values(screens).forEach(el => {
+                if (el) el.classList.add('hidden');
+            });
+            if (screens[screenName]) {
+                screens[screenName].classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateHUD() {
+            const scoreEl = document.getElementById('hud-score');
+            const streakEl = document.getElementById('hud-streak');
+            const streakBox = document.getElementById('hud-streak-box');
+            const rankEl = document.getElementById('hud-rank');
+
+            if (scoreEl) scoreEl.textContent = gameState.score;
+            if (streakEl) streakEl.textContent = gameState.streak;
+
+            if (streakBox) {
+                if (gameState.streak >= 2) {
+                    streakBox.classList.add('border-amber-400', 'bg-amber-950/60', 'scale-105');
+                } else {
+                    streakBox.classList.remove('border-amber-400', 'bg-amber-950/60', 'scale-105');
+                }
+            }
+
+            if (rankEl) {
+                const currentRank = ROMAN_RANKS.find(r => gameState.score >= r.minScore) || ROMAN_RANKS[ROMAN_RANKS.length - 1];
+                rankEl.textContent = currentRank.title;
+            }
+        }
+
+        /**
+         * GESTIÓN DE LA CUENTA ATRÁS (30 SEGUNDOS POR PREGUNTA)
+         */
+        function stopQuestionTimer() {
+            if (gameState.timerInterval) {
+                clearInterval(gameState.timerInterval);
+                gameState.timerInterval = null;
+            }
+            const badge = document.getElementById('timer-badge');
+            if (badge) badge.classList.remove('animate-urgent');
+        }
+
+        function updateTimerUI() {
+            const secondsEl = document.getElementById('timer-seconds');
+            const badgeEl = document.getElementById('timer-badge');
+            const barEl = document.getElementById('timer-bar');
+            if (!secondsEl || !badgeEl || !barEl) return;
+
+            secondsEl.textContent = `${gameState.timeLeft}s`;
+            const pct = Math.max(0, (gameState.timeLeft / QUESTION_TIME_LIMIT) * 100);
+            barEl.style.width = `${pct}%`;
+
+            // Estilos dinámicos según urgencia del tiempo
+            badgeEl.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs sm:text-sm font-extrabold border transition-colors';
+            barEl.className = 'h-full rounded-full transition-all duration-300';
+
+            if (gameState.timeLeft <= 5) {
+                badgeEl.classList.add('bg-red-100', 'text-red-900', 'border-red-400', 'animate-urgent');
+                barEl.classList.add('bg-red-600');
+            } else if (gameState.timeLeft <= 12) {
+                badgeEl.classList.add('bg-amber-100', 'text-amber-900', 'border-amber-400');
+                barEl.classList.add('bg-amber-500');
+            } else {
+                badgeEl.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+                barEl.classList.add('bg-emerald-600');
+            }
+        }
+
+        function startQuestionTimer(resetTime = true) {
+            stopQuestionTimer();
+            if (resetTime) {
+                gameState.timeLeft = QUESTION_TIME_LIMIT;
+            }
+            updateTimerUI();
+
+            gameState.timerInterval = setInterval(() => {
+                if (gameState.isAnswered) {
+                    stopQuestionTimer();
+                    return;
+                }
+
+                gameState.timeLeft -= 1;
+                updateTimerUI();
+
+                if (gameState.timeLeft > 0 && gameState.timeLeft <= 5) {
+                    sfx.playTick();
+                }
+
+                if (gameState.timeLeft <= 0) {
+                    stopQuestionTimer();
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function handleTimeOut() {
+            if (gameState.isAnswered) return;
+            const q = gameState.questions[gameState.currentIndex];
+            let timeoutInfo = '';
+
+            if (q.type === 'choice' || q.type === 'sentence_fill') {
+                const allBtns = document.querySelectorAll('#interaction-container button');
+                allBtns.forEach(b => {
+                    b.disabled = true;
+                    if (b.dataset.correct === 'true') {
+                        b.classList.add('correct');
+                    }
+                });
+                timeoutInfo = `La respuesta correcta era «${q.options[q.correctIndex]}».`;
+            } else if (q.type === 'input') {
+                const inputEl = document.getElementById('latin-text-input');
+                const submitBtn = document.getElementById('btn-submit-input');
+                if (inputEl) {
+                    inputEl.disabled = true;
+                    inputEl.classList.add('border-red-600', 'bg-red-50', 'text-red-900');
+                }
+                if (submitBtn) submitBtn.disabled = true;
+                timeoutInfo = `La forma correcta era «${q.displayAnswer}».`;
+            } else if (q.type === 'morph_builder') {
+                const caseBtns = document.querySelectorAll('#case-buttons button');
+                const numBtns = document.querySelectorAll('#number-buttons button');
+                const submitBtn = document.getElementById('btn-submit-morph');
+                caseBtns.forEach(b => {
+                    b.disabled = true;
+                    b.classList.remove('selected-tag');
+                    if (b.dataset.case === q.targetCase) b.classList.add('correct');
+                });
+                numBtns.forEach(b => {
+                    b.disabled = true;
+                    b.classList.remove('selected-tag');
+                    if (b.dataset.number === q.targetNumber) b.classList.add('correct');
+                });
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('hidden');
+                }
+                timeoutInfo = `El análisis correcto era ${q.targetCase} ${q.targetNumber}.`;
+            }
+
+            evaluateAnswer(false, timeoutInfo, true);
+        }
+
+        /**
+         * INICIO DE PARTIDA
+         */
+        function startGame() {
+            stopQuestionTimer();
+            sfx.playClick();
+            gameState = {
+                questions: buildSessionQuestions(),
+                currentIndex: 0,
+                score: 0,
+                streak: 0,
+                maxStreak: 0,
+                correctCount: 0,
+                isAnswered: false,
+                usedHintInCurrent: false,
+                selectedCase: null,
+                selectedNumber: null,
+                categoryStats: {
+                    'Teoría y Excepciones': { correct: 0, total: 0 },
+                    'El Escriba Imperial': { correct: 0, total: 0 },
+                    'Análisis en Contexto': { correct: 0, total: 0 },
+                    'Sintaxis en el Foro': { correct: 0, total: 0 }
+                },
+                timeLeft: QUESTION_TIME_LIMIT,
+                timerInterval: null
+            };
+
+            updateHUD();
+            showScreen('game');
+            renderQuestion();
+        }
+
+        /**
+         * RENDERIZADO DE CADA PREGUNTA SEGÚN SU MECÁNICA
+         */
+        function renderQuestion() {
+            const q = gameState.questions[gameState.currentIndex];
+            gameState.isAnswered = false;
+            gameState.usedHintInCurrent = false;
+            gameState.selectedCase = null;
+            gameState.selectedNumber = null;
+
+            // Actualizar barra de progreso y cabeceras
+            const total = gameState.questions.length;
+            const currentNum = gameState.currentIndex + 1;
+            document.getElementById('question-counter').textContent = `Prueba ${currentNum} de ${total}`;
+            document.getElementById('question-category-label').textContent = q.category;
+            document.getElementById('progress-bar').style.width = `${(currentNum / total) * 100}%`;
+
+            document.getElementById('question-badge').textContent = q.badge;
+            document.getElementById('question-prompt').textContent = q.prompt;
+
+            // Contexto latino
+            const contextBox = document.getElementById('question-context-box');
+            if (q.latinContext) {
+                contextBox.classList.remove('hidden');
+                document.getElementById('question-latin-context').innerHTML = q.latinContext;
+                document.getElementById('question-sub-context').textContent = q.subContext || '';
+            } else {
+                contextBox.classList.add('hidden');
+            }
+
+            // Ocultar caja de feedback anterior
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.classList.add('hidden');
+
+            // Renderizar interfaz interactiva específica
+            const container = document.getElementById('interaction-container');
+            container.innerHTML = '';
+
+            if (q.type === 'choice' || q.type === 'sentence_fill') {
+                renderMultipleChoice(q, container);
+            } else if (q.type === 'input') {
+                renderTextInput(q, container);
+            } else if (q.type === 'morph_builder') {
+                renderMorphBuilder(q, container);
+            }
+
+            // Iniciar cuenta atrás de 30 segundos
+            startQuestionTimer(true);
+        }
+
+        /**
+         * MECÁNICA 1 y 4: SELECCIÓN MÚLTIPLE / SINTAXIS EN EL FORO
+         */
+        function renderMultipleChoice(q, container) {
+            // Mezclamos las opciones manteniendo control de cuál es la correcta
+            const indexedOptions = q.options.map((text, idx) => ({
+                text,
+                isCorrect: idx === q.correctIndex
+            }));
+            const shuffled = shuffleArray(indexedOptions);
+
+            const grid = document.createElement('div');
+            grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+
+            const letters = ['A', 'B', 'C', 'D'];
+
+            shuffled.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-tablet w-full p-4 rounded-xl text-left flex items-center gap-3 cursor-pointer';
+                btn.dataset.correct = opt.isCorrect ? 'true' : 'false';
+
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg bg-stone-100 border border-stone-300 flex items-center justify-center text-xs font-extrabold text-stone-700 shrink-0">
+                        ${letters[i]}
+                    </span>
+                    <span class="text-sm sm:text-base font-semibold text-stone-800">${opt.text}</span>
+                `;
+
+                btn.addEventListener('click', () => {
+                    if (gameState.isAnswered) return;
+                    sfx.playClick();
+
+                    // Marcar visualmente todas las opciones
+                    const allBtns = grid.querySelectorAll('button');
+                    allBtns.forEach(b => {
+                        b.disabled = true;
+                        if (b.dataset.correct === 'true') {
+                            b.classList.add('correct');
+                        } else if (b === btn && !opt.isCorrect) {
+                            b.classList.add('incorrect');
+                        }
+                    });
+
+                    evaluateAnswer(opt.isCorrect, opt.isCorrect ? '' : `La opción correcta era: «${q.options[q.correctIndex]}».`);
+                });
+
+                grid.appendChild(btn);
+            });
+
+            container.appendChild(grid);
+        }
+
+        /**
+         * MECÁNICA 2: EL ESCRIBA IMPERIAL (ENTRADA DE TEXTO)
+         */
+        function renderTextInput(q, container) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'space-y-3';
+
+            wrapper.innerHTML = `
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input 
+                        type="text" 
+                        id="latin-text-input" 
+                        autocomplete="off" 
+                        autocorrect="off" 
+                        spellcheck="false"
+                        placeholder="${q.placeholder}" 
+                        class="flex-grow px-4 py-3.5 rounded-xl border-2 border-stone-300 bg-white text-stone-900 font-semibold text-base focus:outline-none focus:border-[#8b1e1e] transition"
+                    />
+                    <button 
+                        type="button" 
+                        id="btn-submit-input" 
+                        class="btn-imperial px-6 py-3.5 rounded-xl text-white font-bold text-sm tracking-wide cursor-pointer shrink-0">
+                        Comprobar Forma
+                    </button>
+                </div>
+                <p class="text-xs text-stone-500">Consejo: Escribe solo la palabra declinada en minúsculas (sin puntos ni espacios extra).</p>
+            `;
+
+            container.appendChild(wrapper);
+
+            const inputEl = document.getElementById('latin-text-input');
+            const submitBtn = document.getElementById('btn-submit-input');
+
+            setTimeout(() => inputEl.focus(), 50);
+
+            const handleInputSubmit = () => {
+                if (gameState.isAnswered) return;
+                const rawVal = inputEl.value;
+                if (!rawVal.trim()) {
+                    inputEl.classList.add('animate-shake', 'border-red-500');
+                    setTimeout(() => inputEl.classList.remove('animate-shake', 'border-red-500'), 450);
+                    return;
+                }
+
+                const cleanVal = normalizeLatin(rawVal);
+                const isCorrect = q.acceptedAnswers.some(ans => normalizeLatin(ans) === cleanVal);
+
+                inputEl.disabled = true;
+                submitBtn.disabled = true;
+
+                if (isCorrect) {
+                    inputEl.classList.add('border-emerald-600', 'bg-emerald-50', 'text-emerald-900');
+                } else {
+                    inputEl.classList.add('border-red-600', 'bg-red-50', 'text-red-900');
+                }
+
+                evaluateAnswer(
+                    isCorrect,
+                    isCorrect ? '' : `Has escrito «${rawVal.trim()}», pero la forma correcta es «${q.displayAnswer}».`
+                );
+            };
+
+            submitBtn.addEventListener('click', handleInputSubmit);
+            inputEl.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    handleInputSubmit();
+                }
+            });
+        }
+
+        /**
+         * MECÁNICA 3: CONSTRUCTOR MORFOLÓGICO (CASO + NÚMERO)
+         */
+        function renderMorphBuilder(q, container) {
+            const cases = ['Nominativo', 'Vocativo', 'Acusativo', 'Genitivo', 'Dativo', 'Ablativo'];
+            const numbers = ['Singular', 'Plural'];
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'space-y-4';
+
+            wrapper.innerHTML = `
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">1. Selecciona el Caso:</p>
+                    <div id="case-buttons" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                        ${cases.map(c => `
+                            <button type="button" data-case="${c}" class="option-tablet py-2.5 px-3 rounded-xl text-sm font-semibold text-stone-800 text-center cursor-pointer">
+                                ${c}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">2. Selecciona el Número:</p>
+                    <div id="number-buttons" class="grid grid-cols-2 gap-2.5 max-w-md">
+                        ${numbers.map(n => `
+                            <button type="button" data-number="${n}" class="option-tablet py-2.5 px-3 rounded-xl text-sm font-semibold text-stone-800 text-center cursor-pointer">
+                                ${n}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button type="button" id="btn-submit-morph" disabled class="btn-imperial opacity-50 w-full sm:w-auto px-7 py-3 rounded-xl text-white font-bold text-sm tracking-wide cursor-not-allowed">
+                        Validar Análisis Morfológico
+                    </button>
+                </div>
+            `;
+
+            container.appendChild(wrapper);
+
+            const caseBtns = wrapper.querySelectorAll('#case-buttons button');
+            const numBtns = wrapper.querySelectorAll('#number-buttons button');
+            const submitBtn = document.getElementById('btn-submit-morph');
+
+            function updateMorphSubmitState() {
+                if (gameState.selectedCase && gameState.selectedNumber) {
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                    submitBtn.classList.add('cursor-pointer');
+                }
+            }
+
+            caseBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (gameState.isAnswered) return;
+                    sfx.playClick();
+                    caseBtns.forEach(b => b.classList.remove('selected-tag'));
+                    btn.classList.add('selected-tag');
+                    gameState.selectedCase = btn.dataset.case;
+                    updateMorphSubmitState();
+                });
+            });
+
+            numBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (gameState.isAnswered) return;
+                    sfx.playClick();
+                    numBtns.forEach(b => b.classList.remove('selected-tag'));
+                    btn.classList.add('selected-tag');
+                    gameState.selectedNumber = btn.dataset.number;
+                    updateMorphSubmitState();
+                });
+            });
+
+            submitBtn.addEventListener('click', () => {
+                if (gameState.isAnswered || !gameState.selectedCase || !gameState.selectedNumber) return;
+
+                const isCaseOk = gameState.selectedCase === q.targetCase;
+                const isNumOk = gameState.selectedNumber === q.targetNumber;
+                const isCorrect = isCaseOk && isNumOk;
+
+                // Deshabilitar y colorear etiquetas
+                caseBtns.forEach(b => {
+                    b.disabled = true;
+                    b.classList.remove('selected-tag');
+                    if (b.dataset.case === q.targetCase) b.classList.add('correct');
+                    else if (b.dataset.case === gameState.selectedCase && !isCaseOk) b.classList.add('incorrect');
+                });
+
+                numBtns.forEach(b => {
+                    b.disabled = true;
+                    b.classList.remove('selected-tag');
+                    if (b.dataset.number === q.targetNumber) b.classList.add('correct');
+                    else if (b.dataset.number === gameState.selectedNumber && !isNumOk) b.classList.add('incorrect');
+                });
+
+                submitBtn.disabled = true;
+                submitBtn.classList.add('hidden');
+
+                evaluateAnswer(
+                    isCorrect,
+                    isCorrect
+                        ? ''
+                        : `Marcaste ${gameState.selectedCase} ${gameState.selectedNumber}, pero es ${q.targetCase} ${q.targetNumber}.`
+                );
+            });
+        }
+
+        /**
+         * EVALUACIÓN DE RESPUESTA Y RETROALIMENTACIÓN INMEDIATA
+         */
+        function evaluateAnswer(isCorrect, customWrongPrefix, isTimeout = false) {
+            stopQuestionTimer();
+            gameState.isAnswered = true;
+            const q = gameState.questions[gameState.currentIndex];
+
+            // Registrar estadística por categoría
+            gameState.categoryStats[q.category].total += 1;
+
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackPoints = document.getElementById('feedback-points');
+            const feedbackExplanation = document.getElementById('feedback-explanation');
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-600', 'text-emerald-950', 'bg-red-50', 'border-red-600', 'text-red-950');
+
+            if (isCorrect) {
+                sfx.playCorrect();
+                gameState.correctCount += 1;
+                gameState.categoryStats[q.category].correct += 1;
+                gameState.streak += 1;
+                if (gameState.streak > gameState.maxStreak) {
+                    gameState.maxStreak = gameState.streak;
+                }
+
+                // Cálculo de puntos: 100 base + 15 por racha acumulada
+                const streakBonus = (gameState.streak - 1) * 15;
+                const earned = 100 + streakBonus;
+                gameState.score += earned;
+
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-600', 'text-emerald-950');
+                feedbackIcon.className = 'w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5 font-bold text-base';
+                feedbackIcon.textContent = '✓';
+                feedbackTitle.textContent = gameState.streak >= 3 ? `¡Optime! Racha de ${gameState.streak} aciertos` : '¡Recte! Respuesta correcta';
+                feedbackPoints.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900';
+                feedbackPoints.textContent = `+${earned} denarios`;
+                feedbackExplanation.textContent = q.explanation;
+            } else {
+                sfx.playWrong();
+                gameState.streak = 0;
+
+                // Vibración ligera en la tarjeta
+                const qCard = document.getElementById('question-card');
+                qCard.classList.add('animate-shake');
+                setTimeout(() => qCard.classList.remove('animate-shake'), 450);
+
+                feedbackBox.classList.add('bg-red-50', 'border-red-600', 'text-red-950');
+                feedbackIcon.className = 'w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center shrink-0 mt-0.5 font-bold text-base';
+                feedbackIcon.textContent = isTimeout ? '⏰' : '✕';
+                feedbackTitle.textContent = isTimeout ? '¡Tempus fugit! Se agotó el tiempo' : '¡Erravisti! Revisa la regla';
+                feedbackPoints.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-red-200 text-red-900';
+                feedbackPoints.textContent = '+0 denarios';
+                feedbackExplanation.textContent = `${customWrongPrefix} ${q.explanation}`;
+            }
+
+            // Cambiar texto del botón si es la última pregunta
+            const nextBtn = document.getElementById('btn-next-question');
+            if (gameState.currentIndex === gameState.questions.length - 1) {
+                nextBtn.querySelector('span').textContent = 'Ver Rango Final';
+            } else {
+                nextBtn.querySelector('span').textContent = 'Siguiente Prueba';
+            }
+
+            updateHUD();
+        }
+
+        /**
+         * AVANZAR O FINALIZAR PARTIDA
+         */
+        function nextQuestion() {
+            sfx.playClick();
+            if (gameState.currentIndex < gameState.questions.length - 1) {
+                gameState.currentIndex += 1;
+                renderQuestion();
+            } else {
+                showFinalResults();
+            }
+        }
+
+        function showFinalResults() {
+            sfx.playCorrect();
+            showScreen('end');
+
+            const total = gameState.questions.length;
+            const accuracy = Math.round((gameState.correctCount / total) * 100);
+            const rank = ROMAN_RANKS.find(r => gameState.score >= r.minScore) || ROMAN_RANKS[ROMAN_RANKS.length - 1];
+
+            document.getElementById('final-rank-emoji').textContent = rank.emoji;
+            document.getElementById('final-rank-title').textContent = rank.title;
+            document.getElementById('final-rank-desc').textContent = rank.desc;
+
+            document.getElementById('final-score').textContent = gameState.score;
+            document.getElementById('final-accuracy').textContent = `${accuracy}% (${gameState.correctCount}/${total})`;
+            document.getElementById('final-streak').textContent = gameState.maxStreak;
+
+            // Desglose visual por categoría
+            const breakdownEl = document.getElementById('category-breakdown');
+            breakdownEl.innerHTML = '';
+
+            Object.entries(gameState.categoryStats).forEach(([catName, data]) => {
+                const pct = data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0;
+                const barColor = pct === 100 ? 'bg-emerald-600' : pct >= 60 ? 'bg-amber-500' : 'bg-red-600';
+
+                const row = document.createElement('div');
+                row.innerHTML = `
+                    <div class="flex justify-between text-xs font-semibold text-stone-700 mb-1">
+                        <span>${catName}</span>
+                        <span>${data.correct} / ${data.total} (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                        <div class="${barColor} h-full rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+                    </div>
+                `;
+                breakdownEl.appendChild(row);
+            });
+        }
+
+        /**
+         * GESTIÓN DEL MODAL DE TABLILLA GRAMATICAL Y SONIDO
+         */
+        const grammarModal = document.getElementById('grammar-modal');
+        const penaltyNotice = document.getElementById('grammar-penalty-notice');
+
+        function openGrammarModal() {
+            sfx.playClick();
+            const isPlaying = !screens.game.classList.contains('hidden');
+
+            if (isPlaying && !gameState.isAnswered) {
+                // Pausar temporizador mientras el alumno consulta la tablilla
+                stopQuestionTimer();
+                penaltyNotice.classList.remove('hidden');
+                if (!gameState.usedHintInCurrent && gameState.score >= 25) {
+                    gameState.score -= 25;
+                    gameState.usedHintInCurrent = true;
+                    updateHUD();
+                }
+            } else {
+                penaltyNotice.classList.add('hidden');
+            }
+
+            grammarModal.classList.remove('hidden');
+        }
+
+        function closeGrammarModal() {
+            sfx.playClick();
+            grammarModal.classList.add('hidden');
+            const isPlaying = !screens.game.classList.contains('hidden');
+            if (isPlaying && !gameState.isAnswered && gameState.timeLeft > 0) {
+                // Reanudar temporizador desde los segundos restantes
+                startQuestionTimer(false);
+            }
+        }
+
+        // Eventos principales de navegación
+        document.getElementById('btn-start-game').addEventListener('click', startGame);
+        document.getElementById('btn-restart-game').addEventListener('click', startGame);
+        document.getElementById('btn-next-question').addEventListener('click', nextQuestion);
+
+        // Eventos del modal gramatical
+        document.getElementById('btn-open-grammar').addEventListener('click', openGrammarModal);
+        document.getElementById('btn-start-grammar').addEventListener('click', openGrammarModal);
+        document.getElementById('btn-end-grammar').addEventListener('click', openGrammarModal);
+        document.getElementById('btn-close-grammar').addEventListener('click', closeGrammarModal);
+        document.getElementById('btn-footer-close-grammar').addEventListener('click', closeGrammarModal);
+
+        // Cerrar modal al hacer clic fuera de la tarjeta
+        grammarModal.addEventListener('click', (e) => {
+            if (e.target === grammarModal) closeGrammarModal();
+        });
+
+        // Control de sonido
+        document.getElementById('btn-toggle-sound').addEventListener('click', () => {
+            sfx.enabled = !sfx.enabled;
+            document.getElementById('icon-sound-on').classList.toggle('hidden', !sfx.enabled);
+            document.getElementById('icon-sound-off').classList.toggle('hidden', sfx.enabled);
+            if (sfx.enabled) sfx.playClick();
+        });
+
+        // Atajo de teclado: tecla Enter para avanzar cuando ya se ha respondido
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !grammarModal.classList.contains('hidden')) {
+                closeGrammarModal();
+                return;
+            }
+            if (e.key === 'Enter' && !screens.game.classList.contains('hidden') && gameState.isAnswered && grammarModal.classList.contains('hidden')) {
+                e.preventDefault();
+                nextQuestion();
+            }
+        });
+    </script>
+</body>
+</html>
